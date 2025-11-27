@@ -1,0 +1,73 @@
+:root {
+  --color1: green;
+  --color2: blue;
+  --color3: orange;
+  --color4: red;
+  --background-size: 25vmin;
+  --bulb-size: 12.5%;
+  --bulb-offset: 0.05;
+  --rotate: -5deg;
+  --scale: 1.25;
+}
+body {
+  margin: 0;
+  height: 100vh;
+  position: relative;
+  overflow: hidden;
+  font-family: sans-serif;
+  font-size: 4vmin;
+  text-align: center;
+  display: grid;
+  place-items: center;
+  color: white;
+  text-shadow: 0.5vmin 0.5vmin 2vmin black;
+}
+.tessellation {
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 100%;
+  position: absolute;
+  transform: rotate(var(--rotate)) scale(var(--scale));
+  z-index: -1;
+  background-image: radial-gradient(
+      var(--color1) var(--bulb-size),
+      transparent var(--bulb-size)
+    ),
+    radial-gradient(var(--color2) var(--bulb-size), transparent var(--bulb-size)),
+    radial-gradient(var(--color3) var(--bulb-size), transparent var(--bulb-size)),
+    radial-gradient(var(--color4) var(--bulb-size), transparent var(--bulb-size)),
+    radial-gradient(var(--color1) var(--bulb-size), transparent var(--bulb-size)),
+    radial-gradient(var(--color2) var(--bulb-size), transparent var(--bulb-size)),
+    radial-gradient(var(--color3) var(--bulb-size), transparent var(--bulb-size)),
+    radial-gradient(var(--color4) var(--bulb-size), transparent var(--bulb-size)),
+    conic-gradient(
+      var(--color4) 25%,
+      var(--color3) 25%,
+      var(--color3) 50%,
+      var(--color2) 50%,
+      var(--color2) 75%,
+      var(--color1) 75%
+    );
+
+  --offset1: calc(var(--background-size) * -0.25);
+  --offset2: calc(var(--background-size) * 0.25);
+  --offset3: calc(var(--background-size) * calc(0 - var(--bulb-offset)));
+  --offset4: calc(var(--background-size) * var(--bulb-offset));
+  --offset5: calc(var(--background-size) * calc(-0.5 - var(--bulb-offset)));
+  --offset6: calc(var(--background-size) * calc(0.5 + var(--bulb-offset)));
+
+  background-size: var(--background-size) var(--background-size);
+  background-position: var(--offset1) var(--offset4),
+    var(--offset4) var(--offset2), var(--offset2) var(--offset3),
+    var(--offset3) var(--offset1), var(--offset5) var(--offset1),
+    var(--offset1) var(--offset6), var(--offset6) var(--offset2),
+    var(--offset2) var(--offset5), 0 0;
+}
+
+button {
+  position: absolute;
+  bottom: 10vmin;
+  left: 50%;
+  transform: translateX(-50%);
+}
